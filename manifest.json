@@ -1,0 +1,27 @@
+{
+  "slug": "vote-neko-presidente-6767",
+  "title": "Vote Neko Presidente 6767",
+  "author": "Felipe Nave Marim",
+  "authorClass": "8C",
+  "discipline": "Raciocínio Lógico",
+  "grades": [
+    "6º ano",
+    "7º ano",
+    "8º ano",
+    "9º ano"
+  ],
+  "tags": [
+    "raciocinio-logico",
+    "tower-defense",
+    "estrategia",
+    "sequencias",
+    "2d-pixel"
+  ],
+  "description": "Jogo 2D pixelado de defesa de base futurista contra 10 ondas de zumbis que dobram de quantidade. Resolva desafios de raciocínio lógico e gerencie recursos para evoluir a base, ativar o escudo e aprimorar as torretas.",
+  "instructions": "Clique em Iniciar Missão. Derrote os zumbis ($5 cada) e responda aos desafios lógicos entre as ondas para ganhar bônus. Use o dinheiro para consertar a base ($30), escolher entre Base Fortaleza ou Base Expansão ($50), ativar o escudo de 3 segundos e evoluir as torretas ($100) para Lança-chamas, Ácido ou Metralhadora.",
+  "duration": "3 min",
+  "version": "1.0.0",
+  "entry": "index.html",
+  "cover": "cover.svg",
+  "createdAt": "2026-01-01"
+}

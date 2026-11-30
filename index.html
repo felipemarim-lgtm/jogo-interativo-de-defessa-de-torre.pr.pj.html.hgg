@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vote Neko Presidente 6767</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app" class="container-principal">
+    <!-- Cabeçalho com título e botões de controle da tela -->
+    <header class="cabecalho">
+      <div class="titulo-grupo">
+        <span class="etiqueta-pixel">DEFESA LÓGICA 2D</span>
+        <h1>Vote Neko Presidente 6767</h1>
+      </div>
+
+      <div class="acoes-topo">
+        <button id="btn-tema" type="button" class="botao-topo" aria-label="Alternar tema claro ou escuro">
+          Tema
+        </button>
+        <button id="btn-tela-cheia" type="button" class="botao-topo" aria-label="Ativar ou sair da tela cheia">
+          Tela Cheia
+        </button>
+        <button id="btn-desistir" type="button" class="botao-topo botao-perigo" aria-label="Desistir da partida">
+          Desistir
+        </button>
+      </div>
+    </header>
+
+    <!-- Painel superior com os recursos e status da partida -->
+    <section class="painel-status" aria-label="Status da partida">
+      <div class="cartao-status">
+        <span class="rotulo-status">Onda</span>
+        <strong id="hud-onda">1 / 10</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo-status">Zumbis na Onda</span>
+        <strong id="hud-inimigos">1</strong>
+      </div>
+      <div class="cartao-status destaque-dinheiro">
+        <span class="rotulo-status">Dinheiro</span>
+        <strong id="hud-dinheiro">$50</strong>
+      </div>
+      <div class="cartao-status destaque-vida">
+        <span class="rotulo-status">Vida da Base</span>
+        <strong id="hud-vida-base">100 / 100</strong>
+      </div>
+      <div class="cartao-status destaque-escudo">
+        <span class="rotulo-status">Escudo Ativo</span>
+        <strong id="hud-escudo-ativo">0</strong>
+      </div>
+      <div class="cartao-status">
+        <span class="rotulo-status">Pontos</span>
+        <strong id="hud-pontos">0</strong>
+      </div>
+    </section>
+
+    <!-- Área central onde o jogo 2D pixelado acontece -->
+    <section class="arena-wrapper" aria-label="Arena de defesa">
+      <canvas id="tela-jogo" width="800" height="340">
+        Seu navegador não suporta o elemento canvas.
+      </canvas>
+
+      <!-- Tela inicial antes de começar a partida -->
+      <div id="tela-inicial" class="sobreposicao-arena">
+        <div class="caixa-modal">
+          <h2>Apocalipse Zumbi Futurista!</h2>
+          <p>
+            Proteja a base por <strong>10 ondas</strong>. A cada onda, o número de zumbis <strong>dobra</strong> (1, 2, 4, 8...) e cada zumbi derrotado rende <strong>$5</strong>.
+          </p>
+          <p>
+            Resolva desafios de <strong>raciocínio lógico</strong> para ganhar bônus e escolha bem como evoluir sua base e suas torretas!
+          </p>
+          <button id="btn-iniciar" type="button" class="botao-acao botao-primario">
+            Iniciar Missão
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel de desafio de raciocínio lógico entre as ondas -->
+      <div id="painel-desafio" class="sobreposicao-arena oculto" role="dialog" aria-labelledby="titulo-desafio">
+        <div class="caixa-modal">
+          <span class="etiqueta-pixel">DESAFIO DE RACIOCÍNIO LÓGICO</span>
+          <h2 id="titulo-desafio">Complete o padrão para ganhar bônus!</h2>
+          <p id="desafio-pergunta" class="texto-pergunta"></p>
+
+          <div id="desafio-opcoes" class="grade-opcoes"></div>
+
+          <p id="desafio-explicacao" class="caixa-explicacao oculto"></p>
+
+          <button id="btn-proxima-onda" type="button" class="botao-acao botao-primario oculto">
+            Iniciar Próxima Onda
+          </button>
+        </div>
+      </div>
+
+      <!-- Tela de fim de jogo (vitória ou derrota) -->
+      <div id="tela-final" class="sobreposicao-arena oculto" role="dialog" aria-labelledby="final-titulo">
+        <div class="caixa-modal">
+          <h2 id="final-titulo">Fim de Jogo</h2>
+          <p id="final-resumo"></p>
+          <p id="final-detalhes" class="texto-detalhes"></p>
+          <button id="btn-reiniciar" type="button" class="botao-acao botao-primario">
+            Jogar Novamente
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra de feedback educativo curto explicando o porquê das ações -->
+    <section id="barra-feedback" class="barra-feedback" aria-live="polite">
+      Dica lógica: observe como a quantidade de zumbis dobra a cada onda e planeje seus gastos!
+    </section>
+
+    <!-- Painel inferior de decisões estratégicas (Base e Torretas) -->
+    <section class="painel-comandos" aria-label="Comandos da base e torretas">
+      <!-- Coluna 1: Habilidades e Evoluções da Base -->
+      <div class="bloco-comando">
+        <h3>1. Base Futurista &amp; Escudo</h3>
+        <div class="grade-botoes">
+          <button id="btn-escudo" type="button" class="botao-acao botao-escudo">
+            Escudo (+50 / 3s) — Pronto
+          </button>
+          <button id="btn-reparar" type="button" class="botao-acao">
+            Consertar Base (+30 Vida) — $30
+          </button>
+          <button id="btn-base-fortaleza" type="button" class="botao-acao">
+            Base Fortaleza (+150 Vida, 1 Espaço) — $50
+          </button>
+          <button id="btn-base-expansao" type="button" class="botao-acao">
+            Base Expansão (70 Vida Máx, 3 Espaços) — $50
+          </button>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Escolha de Espaço e Evolução das Torretas -->
+      <div class="bloco-comando">
+        <h3>2. Torretas (Escolha o Espaço e Evolua por $100)</h3>
+
+        <div class="seletor-espacos" role="group" aria-label="Selecionar espaço de torreta">
+          <button id="btn-slot-0" type="button" class="botao-slot ativo">
+            Espaço 1: Básica
+          </button>
+          <button id="btn-slot-1" type="button" class="botao-slot" disabled>
+            Espaço 2: Bloqueado
+          </button>
+          <button id="btn-slot-2" type="button" class="botao-slot" disabled>
+            Espaço 3: Bloqueado
+          </button>
+        </div>
+
+        <div class="grade-botoes">
+          <button id="btn-evo-fogo" type="button" class="botao-acao botao-fogo">
+            Lança-chamas (Área) — $100
+          </button>
+          <button id="btn-evo-acido" type="button" class="botao-acao botao-acido">
+            Torreta de Ácido (Corrosão) — $100
+          </button>
+          <button id="btn-evo-metralhadora" type="button" class="botao-acao botao-metralhadora">
+            Metralhadora (Tiro Rápido) — $100
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

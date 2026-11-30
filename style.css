@@ -1,0 +1,351 @@
+/* Variáveis de cores para o Tema Escuro (padrão futurista) */
+:root,
+[data-theme="dark"] {
+  --cor-fundo: #0f131f;
+  --cor-painel: #182032;
+  --cor-cartao: #202b42;
+  --cor-borda: #36486b;
+  --cor-texto: #f1f5f9;
+  --cor-texto-suave: #cbd5e1;
+  --cor-primaria: #22c55e;
+  --cor-primaria-texto: #052e16;
+  --cor-dinheiro: #facc15;
+  --cor-vida: #4ade80;
+  --cor-escudo: #38bdf8;
+  --cor-perigo: #f87171;
+  --cor-fogo: #fb923c;
+  --cor-acido: #a3e635;
+  --cor-metralhadora: #60a5fa;
+  --sombra-caixa: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Variáveis de cores para o Tema Claro */
+[data-theme="light"] {
+  --cor-fundo: #e2e8f0;
+  --cor-painel: #ffffff;
+  --cor-cartao: #f8fafc;
+  --cor-borda: #94a3b8;
+  --cor-texto: #0f172a;
+  --cor-texto-suave: #334155;
+  --cor-primaria: #15803d;
+  --cor-primaria-texto: #ffffff;
+  --cor-dinheiro: #b45309;
+  --cor-vida: #15803d;
+  --cor-escudo: #0369a1;
+  --cor-perigo: #b91c1c;
+  --cor-fogo: #c2410c;
+  --cor-acido: #4d7c0f;
+  --cor-metralhadora: #1d4ed8;
+  --sombra-caixa: 0 4px 12px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Courier New", Courier, monospace, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.4;
+  padding: 10px;
+}
+
+.container-principal {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Cabeçalho */
+.cabecalho {
+  background-color: var(--cor-painel);
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.titulo-grupo h1 {
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+.etiqueta-pixel {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: var(--cor-cartao);
+  border: 1px solid var(--cor-borda);
+  color: var(--cor-escudo);
+  margin-bottom: 4px;
+}
+
+.acoes-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Todos os botões têm no mínimo 44px para funcionar bem no celular e PC */
+button {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: bold;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 2px solid var(--cor-borda);
+  background-color: var(--cor-cartao);
+  color: var(--cor-texto);
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.botao-perigo {
+  border-color: var(--cor-perigo);
+  color: var(--cor-perigo);
+}
+
+.botao-primario {
+  background-color: var(--cor-primaria);
+  color: var(--cor-primaria-texto);
+  border-color: var(--cor-primaria);
+  font-size: 1rem;
+  padding: 10px 18px;
+}
+
+/* Barra de Status (HUD) */
+.painel-status {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.cartao-status {
+  background-color: var(--cor-painel);
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 8px;
+  text-align: center;
+}
+
+.rotulo-status {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+}
+
+.cartao-status strong {
+  font-size: 1rem;
+}
+
+.destaque-dinheiro strong {
+  color: var(--cor-dinheiro);
+}
+
+.destaque-vida strong {
+  color: var(--cor-vida);
+}
+
+.destaque-escudo strong {
+  color: var(--cor-escudo);
+}
+
+/* Arena 2D Pixelada */
+.arena-wrapper {
+  position: relative;
+  width: 100%;
+  background-color: #090d16;
+  border: 3px solid var(--cor-borda);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--sombra-caixa);
+}
+
+#tela-jogo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 340;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Sobreposições (Início, Desafio Lógico, Fim de Jogo) */
+.sobreposicao-arena {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(9, 13, 22, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  z-index: 10;
+}
+
+.oculto {
+  display: none !important;
+}
+
+.caixa-modal {
+  background-color: var(--cor-painel);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 560px;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.caixa-modal h2 {
+  font-size: 1.15rem;
+}
+
+.texto-pergunta {
+  font-size: 1rem;
+  font-weight: bold;
+  background-color: var(--cor-cartao);
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda);
+}
+
+.grade-opcoes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.caixa-explicacao {
+  font-size: 0.88rem;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: var(--cor-cartao);
+  border-left: 4px solid var(--cor-escudo);
+  text-align: left;
+}
+
+/* Barra de feedback educativo */
+.barra-feedback {
+  background-color: var(--cor-painel);
+  border: 2px solid var(--cor-escudo);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* Painel inferior de comandos */
+.painel-comandos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.bloco-comando {
+  background-color: var(--cor-painel);
+  border: 2px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bloco-comando h3 {
+  font-size: 0.95rem;
+  color: var(--cor-texto-suave);
+}
+
+.seletor-espacos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.botao-slot.ativo {
+  border-color: var(--cor-primaria);
+  box-shadow: inset 0 0 0 2px var(--cor-primaria);
+}
+
+.grade-botoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.botao-escudo {
+  border-color: var(--cor-escudo);
+  color: var(--cor-escudo);
+}
+
+.botao-fogo {
+  border-color: var(--cor-fogo);
+  color: var(--cor-fogo);
+}
+
+.botao-acido {
+  border-color: var(--cor-acido);
+  color: var(--cor-acido);
+}
+
+.botao-metralhadora {
+  border-color: var(--cor-metralhadora);
+  color: var(--cor-metralhadora);
+}
+
+/* Ajustes para telas menores (celulares) */
+@media (max-width: 720px) {
+  .painel-status {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .painel-comandos {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-botoes,
+  .grade-opcoes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Respeito à preferência de menos animação do sistema */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
